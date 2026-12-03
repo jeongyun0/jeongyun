@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#FFF5F8">
+<title>제이에게 리본 달아주기 · 제이의 들어주는 방</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#FFF5F8;color:#1E2547;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{touch-action:manipulation;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+a{color:#C2477A}a:hover{color:#1E2547}
+button{font:inherit;color:inherit;border:none;cursor:pointer}
+.app{max-width:480px;min-height:100%;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#1E2547;font-family:Jua,sans-serif;font-size:18px}
+.pill{display:flex;align-items:center;padding:8px 14px;border-radius:999px;background:#fff;font-size:13px;font-weight:600;color:#1E2547;text-decoration:none;box-shadow:0 2px 8px rgba(30,37,71,.06)}
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border-radius:22px;padding:12px 16px;box-shadow:0 4px 14px rgba(30,37,71,.06);display:flex;flex-direction:column;gap:2px}
+.stat span{font-size:12px;font-weight:700;color:#C2477A}
+.stat b{font-family:Jua,sans-serif;font-weight:400;font-size:30px;line-height:1.1}
+.bar{height:10px;border-radius:999px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1.5px #F6DDE7}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#F28DB2,#D3C5F2);border-radius:999px;transform-origin:0 50%}
+.board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;border-radius:32px;background:#FFE3D3;box-shadow:0 10px 30px rgba(30,37,71,.08)}
+.hole{position:relative;aspect-ratio:1/1.08;touch-action:manipulation}
+.pit{position:absolute;left:6%;right:6%;bottom:4%;height:30%;border-radius:50%;background:#E9B9A0;box-shadow:inset 0 6px 0 rgba(30,37,71,.12)}
+.mask{position:absolute;left:0;right:0;top:0;bottom:19%;overflow:hidden;border-radius:0 0 46% 46%/0 0 22% 22%}
+.pop{position:absolute;left:8%;right:8%;bottom:0;transform:translateY(105%);transition:transform .16s cubic-bezier(.3,1.4,.6,1)}
+.hole.up .pop{transform:translateY(4%)}
+.hole.hit .pop{transform:translateY(105%);transition:transform .28s ease-in .22s}
+.pop svg{display:block;width:100%;height:auto}
+.lip{position:absolute;left:4%;right:4%;bottom:12%;height:14%;border-radius:50%;background:#FFE3D3;pointer-events:none}
+.float{position:absolute;left:50%;top:10%;transform:translateX(-50%);font-family:Jua,sans-serif;font-size:24px;pointer-events:none;animation:up .7s ease-out forwards;white-space:nowrap}
+@keyframes up{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-42px)}}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;font-weight:600}
+.legend span{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff}
+.legend i{width:12px;height:12px;border-radius:50%}
+.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(255,245,248,.82);backdrop-filter:blur(6px)}
+.overlay[hidden]{display:none}
+.card{width:100%;max-width:400px;background:#fff;border-radius:32px;padding:30px 24px;box-shadow:0 20px 50px rgba(30,37,71,.14);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.card h1,.card h2{margin:0;font-family:Jua,sans-serif;font-weight:400;line-height:1.3}
+.card h1{font-size:30px}.card h2{font-size:26px}
+.card p{margin:0;font-size:15px;line-height:1.7;color:#3B4166}
+.btn{width:100%;height:56px;border-radius:999px;background:#F28DB2;font-weight:800;font-size:17px;box-shadow:0 8px 22px rgba(242,141,178,.38)}
+.btn:active{transform:scale(.97)}
+.btn.sub{background:#EDE6FC;box-shadow:none;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#1E2547}
+.big{font-family:Jua,sans-serif;font-size:56px;line-height:1;color:#C2477A}
+.coupon{position:relative;width:100%;border-radius:24px;background:#FFF5F8;border:2px dashed #F5B8CF;padding:22px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.coupon .t{font-size:12px;font-weight:700;color:#C2477A;letter-spacing:.04em}
+.coupon .n{font-family:Jua,sans-serif;font-size:24px;line-height:1.35}
+.coupon .s{font-size:13px;color:#4A5072}
+.coupon .code{align-self:center;margin-top:6px;padding:6px 14px;border-radius:999px;background:#fff;font-size:14px;font-weight:700;letter-spacing:.08em}
+.note{font-size:12px;color:#4A5072;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="brand" href="../index.html">
+      <svg width="26" height="18" viewBox="0 0 26 18"><polygon points="0,1 12,9 0,17" fill="#F28DB2"/><polygon points="26,1 14,9 26,17" fill="#F28DB2"/><circle cx="13" cy="9" r="3.6" fill="#E26F9C"/></svg>
+      제이의 들어주는 방
+    </a>
+    <a class="pill" href="../index.html">홈으로</a>
+  </div>
+
+  <div class="hud">
+    <div class="stat"><span>모은 리본</span><b id="score">0</b></div>
+    <div class="stat"><span>남은 시간</span><b id="time">30초</b></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+
+  <div class="board" id="board"></div>
+
+  <div class="legend">
+    <span><i style="background:#F8B7CE"></i>제이 +1</span>
+    <span><i style="background:#F9DE84;box-shadow:0 0 0 2px #EDC552"></i>반짝 제이 +3</span>
+    <span><i style="background:#B9C0D6"></i>한숨 구름 −2</span>
+  </div>
+  <p class="note">수업 과제용 시안이에요. 캐릭터는 AI로 만들었어요.</p>
+</div>
+
+<div class="overlay" id="start">
+  <div class="card">
+    <svg width="96" height="62" viewBox="0 0 40 26"><path d="M20 12 C13 1 2 1 3 9 C4 17 13 16 20 12Z M20 12 C27 1 38 1 37 9 C36 17 27 16 20 12Z" fill="#F28DB2" stroke="#E26F9C" stroke-width=".8"/><path d="M18 14 L14 24 L18 22 Z M22 14 L26 24 L22 22 Z" fill="#E26F9C"/><circle cx="20" cy="12" r="3.8" fill="#E26F9C"/></svg>
+    <h1>제이에게 리본 달아주기</h1>
+    <p>구멍에서 고개를 내미는 제이를 톡 터치해서 리본을 달아 주세요. 30초 동안 <b>20개</b>를 모으면 쿠폰을 드려요.</p>
+    <p style="font-size:13px">한숨 구름은 피해 주세요!</p>
+    <button class="btn" id="go">시작하기</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card" id="endCard"></div>
+</div>
+
+<script>
+const GOAL = 20, DURATION = 30;
+const COUPON = { name: '제이 답장 1회 무료 이용권', sub: '이용료 1,000원 없이 오늘 얘기를 남길 수 있어요' };
+const BEST_KEY = 'jay-mole-best';
+
+const jaySVG = (gold) => `
+<svg viewBox="0 0 200 210">
+  <path d="M30 230 C30 168 62 150 100 150 C138 150 170 168 170 230Z" fill="${gold ? '#F9DE84' : '#D3C5F2'}"/>
+  <path d="M40 112 C34 40 166 40 160 112 L162 150 C150 156 140 150 141 141 L59 141 C60 150 50 156 38 150Z" fill="#2C3157"/>
+  <ellipse cx="100" cy="110" rx="54" ry="58" fill="#FFDCC8"/>
+  <path d="M45 104 C41 32 159 32 155 104 C135 82 90 78 45 104Z" fill="#2C3157"/>
+  <g class="eyes">
+    <ellipse cx="80" cy="116" rx="5" ry="7" fill="#1E2547"/>
+    <ellipse cx="120" cy="116" rx="5" ry="7" fill="#1E2547"/>
+  </g>
+  <g class="happy" style="display:none">
+    <path d="M72 117 Q80 109 88 117 M112 117 Q120 109 128 117" fill="none" stroke="#1E2547" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="66" cy="132" rx="10" ry="6" fill="#F8B7CE"/>
+  <ellipse cx="134" cy="132" rx="10" ry="6" fill="#F8B7CE"/>
+  <path class="mouth" d="M91 140 Q100 147 109 140" fill="none" stroke="#C26A6A" stroke-width="3.5" stroke-linecap="round"/>
+  <g transform="translate(128 52) rotate(18)">
+    <path d="M20 12 C13 1 2 1 3 9 C4 17 13 16 20 12Z M20 12 C27 1 38 1 37 9 C36 17 27 16 20 12Z" fill="${gold ? '#F9DE84' : '#F28DB2'}" stroke="${gold ? '#C9A23A' : '#E26F9C'}" stroke-width="1.2"/>
+    <circle cx="20" cy="12" r="4" fill="${gold ? '#C9A23A' : '#E26F9C'}"/>
+  </g>
+  ${gold ? '<g fill="#F9DE84" stroke="#C9A23A" stroke-width="1.5"><path d="M30 50 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/><path d="M168 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>' : ''}
+  <g class="gift" style="display:none" transform="translate(70 4)">
+    <path d="M30 18 C21 4 4 4 6 15 C8 26 21 24 30 18Z M30 18 C39 4 56 4 54 15 C52 26 39 24 30 18Z" fill="#B9DCF3" stroke="#6FA7CF" stroke-width="1.5"/>
+    <circle cx="30" cy="18" r="5" fill="#6FA7CF"/>
+  </g>
+</svg>`;
+const cloudSVG = `
+<svg viewBox="0 0 200 210">
+  <g transform="translate(0 40)">
+    <ellipse cx="100" cy="110" rx="78" ry="52" fill="#B9C0D6"/>
+    <circle cx="62" cy="88" r="34" fill="#B9C0D6"/><circle cx="104" cy="70" r="42" fill="#B9C0D6"/><circle cx="146" cy="92" r="30" fill="#B9C0D6"/>
+    <path d="M76 108 Q84 102 92 108 M108 108 Q116 102 124 108" fill="none" stroke="#4A5072" stroke-width="4" stroke-linecap="round"/>
+    <path d="M90 134 Q100 126 110 134" fill="none" stroke="#4A5072" stroke-width="4" stroke-linecap="round"/>
+    <path d="M150 60 q10 -8 20 0" fill="none" stroke="#8D95B3" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>`;
+
+const board = document.getElementById('board');
+const holes = [...Array(9)].map((_, i) => {
+  const h = document.createElement('div');
+  h.className = 'hole';
+  h.innerHTML = '<div class="pit"></div><div class="mask"><div class="pop"></div></div><div class="lip"></div>';
+  h.addEventListener('pointerdown', (e) => { e.preventDefault(); tap(i); });
+  board.appendChild(h);
+  return { el: h, pop: h.querySelector('.pop'), kind: null, until: 0, hit: false };
+});
+
+const $ = (id) => document.getElementById(id);
+let score = 0, endAt = 0, running = false, nextSpawn = 0, raf = 0;
+
+function show(i, kind, life) {
+  const h = holes[i];
+  h.kind = kind; h.hit = false; h.until = performance.now() + life;
+  h.pop.innerHTML = kind === 'cloud' ? cloudSVG : jaySVG(kind === 'gold');
+  h.el.classList.remove('hit'); h.el.classList.add('up');
+}
+function hide(i) { const h = holes[i]; h.el.classList.remove('up'); h.kind = null; }
+
+function floatText(i, txt, color) {
+  const f = document.createElement('div');
+  f.className = 'float'; f.textContent = txt; f.style.color = color;
+  holes[i].el.appendChild(f);
+  setTimeout(() => f.remove(), 700);
+}
+
+function tap(i) {
+  const h = holes[i];
+  if (!running || !h.kind || h.hit) return;
+  h.hit = true;
+  if (h.kind === 'cloud') {
+    score = Math.max(0, score - 2); floatText(i, '−2', '#4A5072');
+    if (navigator.vibrate) navigator.vibrate(60);
+  } else {
+    const p = h.kind === 'gold' ? 3 : 1;
+    score += p; floatText(i, '+' + p, h.kind === 'gold' ? '#B8860B' : '#C2477A');
+    const svg = h.pop.querySelector('svg');
+    svg.querySelector('.eyes').style.display = 'none';
+    svg.querySelector('.happy').style.display = '';
+    svg.querySelector('.gift').style.display = '';
+    svg.querySelector('.mouth').setAttribute('d', 'M88 138 Q100 152 112 138');
+  }
+  $('score').textContent = score;
+  h.el.classList.add('hit');
+  setTimeout(() => { if (h.hit) hide(i); }, 500);
+}
+
+function loop(now) {
+  const left = Math.max(0, endAt - now);
+  const p = left / (DURATION * 1000);
+  $('time').textContent = Math.ceil(left / 1000) + '초';
+  $('bar').style.transform = `scaleX(${p})`;
+  holes.forEach((h, i) => { if (h.kind && !h.hit && now > h.until) hide(i); });
+  if (now >= nextSpawn) {
+    const empty = holes.map((h, i) => (h.kind ? -1 : i)).filter((i) => i >= 0);
+    if (empty.length) {
+      const i = empty[Math.floor(Math.random() * empty.length)];
+      const r = Math.random();
+      const kind = r < 0.1 ? 'gold' : r < 0.26 ? 'cloud' : 'jay';
+      const speed = 0.55 + 0.45 * p;
+      show(i, kind, (kind === 'gold' ? 650 : 950) * speed + Math.random() * 300);
+      if (Math.random() < 0.35 * (1 - p) && empty.length > 2) {
+        const j = empty.filter((x) => x !== i)[Math.floor(Math.random() * (empty.length - 1))];
+        show(j, Math.random() < 0.3 ? 'cloud' : 'jay', 900 * speed);
+      }
+    }
+    nextSpawn = now + (380 + 420 * p) + Math.random() * 200;
+  }
+  if (left <= 0) return finish();
+  raf = requestAnimationFrame(loop);
+}
+
+function start() {
+  score = 0; $('score').textContent = '0';
+  holes.forEach((_, i) => hide(i));
+  $('start').hidden = true; $('end').hidden = true;
+  running = true; endAt = performance.now() + DURATION * 1000; nextSpawn = performance.now() + 500;
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+}
+
+function finish() {
+  running = false;
+  holes.forEach((_, i) => hide(i));
+  $('time').textContent = '0초'; $('bar').style.transform = 'scaleX(0)';
+  let best = 0;
+  try { best = Math.max(score, +localStorage.getItem(BEST_KEY) || 0); localStorage.setItem(BEST_KEY, best); } catch (_) { best = score; }
+  const win = score >= GOAL;
+  const code = 'JAY-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const d = new Date(); d.setDate(d.getDate() + 7);
+  $('endCard').innerHTML = win ? `
+    <h2>리본 ${score}개, 성공했어요!</h2>
+    <p>제이가 정말 기뻐해요. 오늘 하루도 고마웠어요.</p>
+    <div class="coupon">
+      <span class="t">COUPON</span>
+      <span class="n">${COUPON.name}<br>(수업용 가상 쿠폰)</span>
+      <span class="s">${COUPON.sub}</span>
+      <span class="s">사용 기한 ${d.getMonth() + 1}월 ${d.getDate()}일까지</span>
+      <span class="code">${code}</span>
+    </div>
+    <p style="font-size:12px">실제로 사용할 수 없는 수업용 가상 쿠폰이에요. 화면을 캡처해 두세요.</p>
+    <button class="btn" id="again">다시 하기</button>
+    <a class="btn sub" href="../index.html">홈페이지 구경하기</a>` : `
+    <h2>모은 리본</h2>
+    <div class="big">${score}개</div>
+    <p>쿠폰까지 <b>${GOAL - score}개</b> 남았어요.<br>제이가 다시 기다리고 있을게요.</p>
+    <p style="font-size:13px">최고 기록 ${best}개</p>
+    <button class="btn" id="again">다시 하기</button>
+    <a class="btn sub" href="../index.html">홈페이지 구경하기</a>`;
+  $('end').hidden = false;
+  $('again').onclick = start;
+}
+
+$('go').onclick = start;
+</script>
+</body>
+</html>
